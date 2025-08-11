@@ -1,0 +1,31 @@
+server:
+    port: 8090
+    ssl:
+        enabled: true
+        key-alias: 1
+        key-store: classpath:biller.jks
+        key-store-provider: SUN
+        key-store-type: JKS
+        key-store-password: changeit
+    error:
+        whitelabel:
+            enabled: false
+spring:
+    application:
+        name: matm-gateway
+    cloud:
+        gateway:
+            routes:
+            -   id: matm-switch-request
+                uri: http://10.56.21.71:8000
+                predicates:
+                -   Path=/apbl/service
+                filters:
+                -   RewritePath=/apbl/service, /APBL_WebAPI_PROD/services
+            httpclient:
+                wiretap: true
+            httpserver:
+                wiretap: true
+logging:
+  level:
+    root: INFO
